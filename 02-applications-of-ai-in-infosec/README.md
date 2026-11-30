@@ -20,6 +20,7 @@ Each file covers a concept with plain English explanations, ASCII diagrams, runn
 ## 3. Applied Security Projects
 
 - [Spam Classification](03-applied-security-projects/spam-classification.md)
+- [Spam Detection Lab](03-applied-security-projects/spam-detection-lab/README.md) (notebook and scripts)
 - [Network Anomaly Detection](03-applied-security-projects/network-anomaly-detection.md)
 - [Malware Classification](03-applied-security-projects/malware-classification.md)
 
