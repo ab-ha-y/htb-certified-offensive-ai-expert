@@ -1,46 +1,48 @@
 {
-  "topic_cursor": 2,
-  "session_count": 2,
+  "topic_cursor": 3,
+  "session_count": 3,
   "review_every_n_sessions": 7,
   "pending_quiz": {
-    "day": 2,
+    "day": 3,
     "mode": "new_topic",
     "questions": [
       {
-        "q": "A security model outputs a number between 0.0 and 1.0 representing how likely a network connection is to be an attack (e.g. 0.87). Is this classification or regression, and how should it be evaluated?",
+        "q": "In linear regression's equation y = mx + b (also written y_hat = w*x + b), what does the slope m (the weight w) represent?",
         "choices": {
-          "A": "Classification, because the number is used to make a security decision",
-          "B": "Regression, because the output is a continuous number -- and it should be evaluated with accuracy/F1 exactly like classification",
-          "C": "Regression, because the output is a continuous number -- so it should be evaluated with MSE/RMSE-style metrics, not accuracy/F1",
-          "D": "Neither -- probability scores don't fit into either category"
-        },
-        "correct": "C",
-        "explanation": "The card's own example lists a 0.0-1.0 risk/probability score as a regression output (continuous number), which means regression metrics (MSE, RMSE, MAE) apply -- not classification metrics like accuracy or F1."
-      },
-      {
-        "q": "You train a malware classifier on 10,000 files, then test its accuracy on those SAME 10,000 files. It scores 99.9%. Should you trust that number?",
-        "choices": {
-          "A": "Yes, 99.9% is 99.9% no matter how you measured it",
-          "B": "No -- testing on training data mostly measures memorization, not how the model performs on new, unseen malware",
-          "C": "No, because malware classifiers can never legitimately exceed 50% accuracy",
-          "D": "Yes, as long as the original split ratio was 80/20"
+          "A": "The predicted output value when the input x is zero",
+          "B": "How much the predicted output changes when the input increases by 1",
+          "C": "The total error of the model summed across all data points",
+          "D": "The step size the model takes while training"
         },
         "correct": "B",
-        "explanation": "This is the train/test split concept: evaluating on data the model already memorized just proves it can recall answers, not that it generalizes. That's why you always hold out a separate test set it never saw during training."
+        "explanation": "Slope / weight = how much y changes per 1-unit increase in x (e.g. 'each hour of study adds 10 points'). The value of y when x=0 is the intercept/bias (b), not the slope; the step size is the learning rate."
+      },
+      {
+        "q": "A regression-based anomaly detector models 'normal' traffic and raises an alert when the residual (actual minus predicted) gets large. An attacker ramps their malicious traffic up very gradually so each increase barely nudges the residual, staying under the alert threshold the whole time. What is this evasion technique called?",
+        "choices": {
+          "A": "Model extraction",
+          "B": "Training data poisoning",
+          "C": "A low-and-slow attack",
+          "D": "Gradient descent"
+        },
+        "correct": "C",
+        "explanation": "A low-and-slow attack keeps the residual error just below the detection threshold by creeping up gradually. Model extraction is reconstructing the model's weights; data poisoning is corrupting the training set; gradient descent is a training algorithm, not an attack."
       }
     ],
     "ctf_question": {
-      "q": "SCENARIO: You're pentesting a company's phishing-email detector -- a supervised classifier trained on labeled phishing vs. legitimate emails. You have no access to its code, but testing shows it leans heavily on suspicious keywords and link count as signals. You start rewriting your phishing emails' wording and restructuring their links -- keeping the same malicious payload -- until the model stops flagging them as phishing. What's this technique called?",
+      "q": "SCENARIO: You're reviewing a team's model-training loop. They set the learning rate to 10. Across thousands of iterations the error (MSE) never settles -- it leaps up and down and never reaches a minimum. Name the single hyperparameter misconfiguration behind this. What's your move?",
       "answer_format": "HTBCOAE{snake_case_term}",
-      "correct": "HTBCOAE{feature_manipulation}",
+      "correct": "HTBCOAE{learning_rate_too_large}",
       "accept_also": [
-        "HTBCOAE{adversarial_example}",
-        "HTBCOAE{evasion_attack}",
-        "HTBCOAE{model_evasion}"
+        "HTBCOAE{learning_rate_too_high}",
+        "HTBCOAE{high_learning_rate}",
+        "HTBCOAE{large_learning_rate}",
+        "HTBCOAE{learning_rate}",
+        "HTBCOAE{overshooting}"
       ],
-      "explanation": "This is Feature Manipulation from the 'How Attackers Evade Supervised Models' section -- once you know (or infer) which features a model relies on, you can reshape your input to shift those features across the decision boundary without changing what the input actually does."
+      "explanation": "A learning rate that's too large makes gradient descent overshoot the minimum and bounce around forever without converging. The fix is to lower it (e.g. to 0.01). Too small is the opposite problem -- it converges, just painfully slowly."
     },
-    "delivered_at": "2026-09-12T08:36:45"
+    "delivered_at": "2026-11-30T10:05:00+05:30"
   },
   "history": [
     {
@@ -56,6 +58,14 @@
       "title": "Supervised Learning Algorithms (Overview)",
       "module": "Module 1: Fundamentals of AI",
       "delivered_at": "2026-09-12T08:36:45",
+      "graded": false,
+      "score": null
+    },
+    {
+      "day": 3,
+      "title": "Linear Regression",
+      "module": "Module 1: Fundamentals of AI",
+      "delivered_at": "2026-11-30T10:05:00+05:30",
       "graded": false,
       "score": null
     }
